@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUNWAY — кроссовки для бега</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- Общее ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0f1a2b;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- ШАПКА с поиском и корзиной ----- */
+    .header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #eef2f6;
+      padding: 14px 0;
+    }
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1a2b;
+      text-decoration: none;
+    }
+    .logo span {
+      color: #ff6b35;
+      background: #ff6b351a;
+      padding: 2px 10px;
+      border-radius: 40px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 24px;
+      font-weight: 500;
+      font-size: 15px;
+    }
+    .nav a {
+      color: #1f2a3e;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #ff6b35;
+      transition: width 0.25s;
+    }
+    .nav a:hover::after {
+      width: 100%;
+    }
+    .nav a:hover {
+      color: #ff6b35;
+    }
+    .nav a.active {
+      color: #ff6b35;
+    }
+    .nav a.active::after {
+      width: 100%;
+    }
+
+    .header__right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      background: #f2f4f8;
+      border-radius: 40px;
+      padding: 4px 16px 4px 20px;
+      transition: box-shadow 0.2s;
+    }
+    .search-wrap:focus-within {
+      box-shadow: 0 0 0 2px #ff6b35;
+    }
+    .search-wrap input {
+      border: none;
+      background: transparent;
+      padding: 8px 0;
+      font-size: 14px;
+      outline: none;
+      width: 140px;
+      font-family: inherit;
+    }
+    .search-wrap button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      color: #5b6f88;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+    .search-wrap button:hover {
+      color: #ff6b35;
+    }
+
+    .header__cart {
+      background: #0f1a2b;
+      color: #fff;
+      border: none;
+      border-radius: 40px;
+      padding: 10px 22px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .header__cart:hover {
+      background: #ff6b35;
+      transform: scale(1.02);
+    }
+    .header__cart .count {
+      background: #ff6b35;
+      color: #fff;
+      border-radius: 40px;
+      padding: 0 8px;
+      font-size: 13px;
+      line-height: 20px;
+      margin-left: 4px;
+    }
+    .header__cart:hover .count {
+      background: #0f1a2b;
+    }
+
+    /* ----- Hero ----- */
+    .hero {
+      margin-top: 32px;
+      border-radius: 40px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #0f1a2b, #1d2b40);
+      display: flex;
+      flex-wrap: wrap;
+      min-height: 420px;
+      position: relative;
+    }
+    .hero__content {
+      flex: 1 1 50%;
+      padding: 48px 48px 48px 56px;
+      color: #fff;
+      z-index: 2;
+    }
+    .hero__badge {
+      display: inline-block;
+      background: #ff6b35;
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+    }
+    .hero__title {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .hero__title em {
+      font-style: normal;
+      background: linear-gradient(135deg, #ff6b35, #ff9a44);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero__desc {
+      font-size: 18px;
+      color: rgba(255,255,255,0.7);
+      max-width: 420px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .hero__btn {
+      background: #ff6b35;
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 14px 40px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 8px 30px rgba(255,107,53,0.35);
+    }
+    .hero__btn:hover {
+      background: #e85a2a;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(255,107,53,0.5);
+    }
+    .hero__image {
+      flex: 1 1 40%;
+      background-image: url('https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      min-height: 260px;
+      border-radius: 0 40px 40px 0;
+      position: relative;
+    }
+    .hero__image::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(15,26,43,0.3) 0%, transparent 70%);
+    }
+
+    /* ----- Преимущества (иконки) ----- */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 24px;
+      margin: 48px 0 40px;
+    }
+    .feature {
+      background: #fff;
+      padding: 24px 18px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.02);
+      border: 1px solid #eef2f6;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+    }
+    .feature .icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .feature h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .feature p {
+      font-size: 14px;
+      color: #5b6f88;
+    }
+
+    /* ----- КАТАЛОГ с фильтрами ----- */
+    .catalog {
+      margin: 32px 0 56px;
+    }
+    .catalog__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .catalog__title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .catalog__filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .catalog__filters button {
+      background: #eef2f6;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      color: #2c4058;
+    }
+    .catalog__filters button:hover {
+      background: #dce2ec;
+    }
+    .catalog__filters button.active {
+      background: #0f1a2b;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15,26,43,0.15);
+    }
+
+    .catalog__grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 28px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      border: 1px solid rgba(0,0,0,0.02);
+      transition: transform 0.3s cubic-bezier(0.2,0,0,1), box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.08);
+    }
+    .product-card.hidden {
+      display: none;
+    }
+
+    .product-card__image-wrap {
+      position: relative;
+      background: #f2f4f8;
+      height: 220px;
+      overflow: hidden;
+    }
+    .product-card__image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+    .product-card:hover .product-card__image-wrap img {
+      transform: scale(1.04);
+    }
+    .product-card__badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: #ff6b35;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 40px;
+      text-transform: uppercase;
+    }
+    .product-card__badge.sale {
+      background: #e74c3c;
+    }
+    .product-card__body {
+      padding: 18px 18px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card__name {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .product-card__brand {
+      font-size: 14px;
+      color: #6f84a0;
+      margin-bottom: 10px;
+    }
+    .product-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #f0f4fa;
+    }
+    .product-card__price {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .product-card__price small {
+      font-size: 14px;
+      font-weight: 400;
+      color: #6f84a0;
+      margin-left: 4px;
+    }
+    .product-card__price .old {
+      font-size: 14px;
+      font-weight: 400;
+      color: #b0c0d0;
+      text-decoration: line-through;
+      margin-left: 8px;
+    }
+    .btn-cart {
+      background: #0f1a2b;
+      border: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-cart:hover {
+      background: #ff6b35;
+      box-shadow: 0 6px 20px rgba(255,107,53,0.25);
+      transform: scale(1.03);
+    }
+    .btn-cart:active {
+      transform: scale(0.94);
+    }
+
+    /* ----- Уведомление о добавлении в корзину ----- */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #0f1a2b;
+      color: #fff;
+      padding: 16px 28px;
+      border-radius: 60px;
+      font-weight: 500;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      z-index: 999;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ----- Футер ----- */
+    .footer {
+      border-top: 1px solid #eef2f6;
+      padding: 36px 0 28px;
+      background: #fff;
+    }
+    .footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer__copy {
+      font-size: 14px;
+      color: #6f84a0;
+    }
+    .footer__social a {
+      color: #2c4058;
+      text-decoration: none;
+      margin-left: 24px;
+      font-weight: 500;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .footer__social a:hover {
+      color: #ff6b35;
+    }
+
+    /* ----- Адаптив ----- */
+    @media (max-width: 1024px) {
+      .catalog__grid { grid-template-columns: repeat(3,1fr); gap: 24px; }
+      .hero__title { font-size: 38px; }
+      .hero__image { border-radius: 0 0 40px 40px; }
+      .hero { flex-direction: column; border-radius: 28px; }
+      .hero__content { padding: 32px 28px; }
+    }
+    @media (max-width: 768px) {
+      .catalog__grid { grid-template-columns: repeat(2,1fr); gap: 18px; }
+      .header__inner { flex-direction: column; align-items: stretch; }
+      .nav { justify-content: center; flex-wrap: wrap; gap: 12px; }
+      .header__right { justify-content: center; }
+      .search-wrap input { width: 120px; }
+      .hero__title { font-size: 30px; }
+      .features { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 480px) {
+      .catalog__grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero__title { font-size: 26px; }
+      .product-card__image-wrap { height: 180px; }
+      .footer__inner { flex-direction: column; text-align: center; }
+      .footer__social a { margin: 0 12px; }
+      .search-wrap input { width: 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">RUN<span>WAY</span></a>
+      <nav class="nav" id="genderFilter">
+        <a class="active" data-gender="all">Все</a>
+        <a data-gender="male">Мужские</a>
+        <a data-gender="female">Женские</a>
+        <a href="#">Новинки</a>
+        <a href="#">Бренды</a>
+      </nav>
+      <div class="header__right">
+        <div class="search-wrap">
+          <input type="text" id="searchInput" placeholder="Поиск..." />
+          <button id="searchBtn">🔍</button>
+        </div>
+        <button class="header__cart" id="cartBtn">
+          🛒 Корзина <span class="count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__content">
+        <span class="hero__badge">🔥 Лучшая цена</span>
+        <h1 class="hero__title">Беги <em>быстрее</em><br />с новыми <em>Nike</em></h1>
+        <p class="hero__desc">Скидки до 40% на беговые кроссовки этого сезона. Успей выбрать свою идеальную пару.</p>
+        <button class="hero__btn">Смотреть каталог</button>
+      </div>
+      <div class="hero__image"></div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="features">
+      <div class="feature">
+        <span class="icon">🚚</span>
+        <h4>Бесплатная доставка</h4>
+        <p>От 5 000 ₽</p>
+      </div>
+      <div class="feature">
+        <span class="icon">🔄</span>
+        <h4>Лёгкий возврат</h4>
+        <p>30 дней</p>
+      </div>
+      <div class="feature">
+        <span class="icon">⭐</span>
+        <h4>Оригинальная продукция</h4>
+        <p>Только лицензия</p>
+      </div>
+      <div class="feature">
+        <span class="icon">🔒</span>
+        <h4>Безопасная оплата</h4>
+        <p>Защита данных</p>
+      </div>
+    </section>
+
+    <!-- КАТАЛОГ -->
+    <section class="catalog">
+      <div class="catalog__header">
+        <h2 class="catalog__title">Беговые кроссовки</h2>
+        <div class="catalog__filters" id="filterButtons">
+          <button class="active" data-gender="all">Все</button>
+          <button data-gender="male">Мужские</button>
+          <button data-gender="female">Женские</button>
+        </div>
+      </div>
+
+      <div class="catalog__grid" id="productGrid">
+        <!-- Карточки с data-gender -->
+        <article class="product-card" data-gender="male" data-name="Air Zoom Pegasus" data-brand="Nike">
+          <div class="product-card__image-wrap">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop" alt="Nike Air Zoom Pegasus" loading="lazy" />
+            <span class="product-card__badge">-20%</span>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Air Zoom Pegasus</h3>
+            <p class="product-card__brand">Nike</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">7 990 <small>₽</small> <span class="old">9 990</span></span>
+              <button class="btn-cart">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-gender="male" data-name="Ultraboost Light" data-brand="Adidas">
+          <div class="product-card__image-wrap">
+            <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&auto=format&fit=crop" alt="Adidas Ultraboost" loading="lazy" />
+            <span class="product-card__badge sale">Хит</span>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Ultraboost Light</h3>
+            <p class="product-card__brand">Adidas</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">12 490 <small>₽</small></span>
+              <button class="btn-cart">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-gender="male" data-name="Gel-Kayano 30" data-brand="Asics">
+          <div class="product-card__image-wrap">
+            <img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329?w=400&auto=format&fit=crop" alt="Asics Gel-Kayano" loading="lazy" />
+            <span class="product-card__badge">-15%</span>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Gel-Kayano 30</h3>
+            <p class="product-card__brand">Asics</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">14 200 <small>₽</small> <span class="old">16 700</span></span>
+              <button class="btn-cart">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-gender="female" data-name="Clifton 9" data-brand="Hoka">
+          <div class="product-card__image-wrap">
+            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop" alt="Hoka Clifton" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Clifton 9</h3>
+            <p class="product-card__brand">Hoka</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">11 300 <small>₽</small></span>
+              <button class="btn-cart">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-gender="male" data-name="Ghost 15" data-brand="Brooks">
+          <div class="product-card__image-wrap">
+            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&auto=format&fit=crop" alt="Brooks Ghost" loading="lazy" />
+            <span class="product-card__badge sale">-25%</span>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Ghost 15</h3>
+            <p class="product-card__brand">Brooks</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">9 750 <small>₽</small> <span class="old">13 000</span></span>
+              <button class="btn-cart">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-gender="female" data-name="Fresh Foam X 1080" data-brand="New Balance">
+          <div class="product-card__image-wrap">
+            <img src="https://images.unsplash.com/photo-1584735935682-2f2b69d5ee7d?w=400&auto=format&fit=crop" alt="New Balance 1080" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Fresh Foam X 1080</h3>
+            <p class="product-card__brand">New Balance</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">10 990 <small>₽</small></span>
+              <button class="btn-cart">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-gender="male" data-name="Mach 5" data-brand="Hoka">
+          <div class="product-card__image-wrap">
+            <img src="https://images.unsplash.com/photo-1603787081207-362bcef7c144?w=400&auto=format&fit=crop" alt="Hoka Mach 5" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Mach 5</h3>
+            <p class="product-card__brand">Hoka</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">13 600 <small>₽</small></span>
+              <button class="btn-cart">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-gender="female" data-name="Vaporfly 3" data-brand="Nike">
+          <div class="product-card__image-wrap">
+            <img src="https://images.unsplash.com/photo-1597047084897-51e817d7b2b3?w=400&auto=format&fit=crop" alt="Nike Vaporfly" loading="lazy" />
+            <span class="product-card__badge sale">Топ</span>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">Vaporfly 3</h3>
+            <p class="product-card__brand">Nike</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">18 200 <small>₽</small></span>
+              <button class="btn-cart">В корзину</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__copy">© 2026 RUNWAY — твой идеальный бег</div>
+      <div class="footer__social">
+        <a href="#">Instagram</a>
+        <a href="#">Telegram</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Уведомление (toast) -->
+  <div class="toast" id="toast">✅ Добавлено в корзину</div>
+
+  <script>
+    (function() {
+      // ----- Элементы -----
+      const cartCount = document.getElementById('cartCount');
+      const toast = document.getElementById('toast');
+      const productGrid = document.getElementById('productGrid');
+      const searchInput = document.getElementById('searchInput');
+      const searchBtn = document.getElementById('searchBtn');
+
+      // Все карточки
+      let allCards = Array.from(document.querySelectorAll('.product-card'));
+
+      // ----- Корзина -----
+      let count = 0;
+      function updateCart() {
+        cartCount.textContent = count;
+      }
+
+      function showToast(text) {
+        toast.textContent = text || '✅ Добавлено в корзину';
+        toast.classList.add('show');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.remove('show'), 2000);
+      }
+
+      // Обработчик кнопок "В корзину"
+      productGrid.addEventListener('click', function(e) {
+        const btn = e.target.closest('.btn-cart');
+        if (!btn) return;
+        const card = btn.closest('.product-card');
+        if (!card) return;
+        const name = card.querySelector('.product-card__name')?.textContent || 'Товар';
+        count++;
+        updateCart();
+        showToast(`✅ ${name} добавлен`);
+      });
+
+      // ----- Фильтр по полу (кнопки в навигации и фильтрах) -----
+      function setGenderFilter(gender) {
+        // обновить активные кнопки
+        document.querySelectorAll('.nav a[data-gender], .catalog__filters button[data-gender]').forEach(el => {
+          el.classList.toggle('active', el.dataset.gender === gender);
+        });
+        // показать/скрыть карточки
+        allCards.forEach(card => {
+          const cardGender = card.dataset.gender;
+          const show = (gender === 'all' || cardGender === gender);
+          card.classList.toggle('hidden', !show);
+        });
+        // также применить поиск (если есть)
+        applySearch();
+      }
+
+      // Обработчики для навигации и фильтров
+      document.querySelectorAll('.nav a[data-gender], .catalog__filters button[data-gender]').forEach(el => {
+        el.addEventListener('click', function(e) {
+          e.preventDefault();
+          const gender = this.dataset.gender;
+          setGenderFilter(gender);
+        });
+      });
+
+      // ----- Поиск -----
+      function applySearch() {
+        const query = searchInput.value.toLowerCase().trim();
+        const visibleCards = allCards.filter(card => !card.classList.contains('hidden'));
+        visibleCards.forEach(card => {
+          const name = (card.dataset.name || '').toLowerCase();
+          const brand = (card.dataset.brand || '').toLowerCase();
+          const match = name.includes(query) || brand.includes(query);
+          card.classList.toggle('hidden', !match);
+        });
+        // если поиск пустой, но фильтр по полу активен — скрытые по полу остаются скрытыми
+        // но мы уже применили фильтр ранее, поэтому просто оставляем как есть
+      }
+
+      searchInput.addEventListener('input', applySearch);
+      searchBtn.addEventListener('click', applySearch);
+
+      // ----- Инициализация: показать все -----
+      setGenderFilter('all');
+
+      // ----- Дополнительно: кнопка "Смотреть каталог" в hero скроллит к каталогу -----
+      document.querySelector('.hero__btn')?.addEventListener('click', function() {
+        document.querySelector('.catalog')?.scrollIntoView({ behavior: 'smooth' });
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
